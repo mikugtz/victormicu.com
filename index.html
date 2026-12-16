@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Micu — AI &amp; Web Builder</title>
+  <style>
+    :root {
+      --bg-light: #fbfbfd;
+      --bg-card: #f5f5f7;
+      --bg-dark: #000000;
+      --bg-dark-card: #161617;
+      --text-dark: #1d1d1f;
+      --text-muted: #6e6e73;
+      --text-light: #f5f5f7;
+      --text-light-muted: #a1a1a6;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: var(--text-dark);
+      background: var(--bg-light);
+    }
+
+    /* Glass Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 48px;
+      background: rgba(251, 251, 253, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 980px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(251, 251, 253, 0.55) 0%, rgba(251, 251, 253, 0.35) 55%, rgba(251, 251, 253, 0.96) 100%),
+        url("images/hero.jpg") center / cover no-repeat;
+    }
+
+    .hero-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/grain-3.jpg") center / 320px repeat;
+      opacity: 0.08;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 136px 24px 124px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 76px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: clamp(19px, 2.5vw, 24px);
+      color: #2c2c2e;
+      max-width: 640px;
+      margin: 0 auto 36px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 980px;
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Dark Showcase Section */
+    .dark-band {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 96px 24px;
+      text-align: center;
+    }
+
+    .dark-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/grain-1.jpg") center / 280px repeat;
+      opacity: 0.09;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .dark-band > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dark-band h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .dark-band .subtitle {
+      font-size: 20px;
+      color: var(--text-light-muted);
+      max-width: 600px;
+      margin: 0 auto 56px;
+      line-height: 1.45;
+    }
+
+    /* Bento Grid */
+    .bento {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      text-align: left;
+    }
+
+    .card {
+      background: var(--bg-dark-card);
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card.wide {
+      position: relative;
+      overflow: hidden;
+      grid-column: span 2;
+      background: linear-gradient(135deg, #161617 0%, #1d1d24 100%);
+    }
+
+    .card.wide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/grain-2.jpg") center / 300px repeat;
+      opacity: 0.1;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light-muted);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-light-muted);
+    }
+
+    /* Light Section */
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 19px;
+      color: var(--text-muted);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pillar {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .pillar h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .pillar p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Contact / Footer */
+    .contact {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 80px 24px 96px;
+      background: var(--bg-card);
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/grain-3.jpg") center / 300px repeat;
+      opacity: 0.05;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .contact > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .contact p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-light);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 740px) {
+      .bento, .pillars {
+        grid-template-columns: 1fr;
+      }
+      .card.wide {
+        grid-column: span 1;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Victor Micu</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-wrap">
+    <header class="hero">
+      <div class="eyebrow">AI &amp; Web Builder</div>
+      <h1>Built simply.<br />Designed to last.</h1>
+      <p>
+        Hi, I’m Victor Micu. I experiment with AI, build lightweight web tools, and craft clean digital products without the bloat.
+      </p>
+      <div class="cta-row">
+        <a href="#work" class="btn btn-primary">Explore my work</a>
+        <a href="#contact" class="btn btn-secondary">Get in touch</a>
+      </div>
+    </header>
+  </div>
+
+  <section id="work" class="dark-band">
+    <h2>What I Build.</h2>
+    <p class="subtitle">Focused experiments at the intersection of AI, design, and the modern web.</p>
+
+    <div class="bento">
+      <div class="card wide">
+        <div class="card-label">AI Engineering</div>
+        <h3>Agentic Workflows &amp; Experiments</h3>
+        <p>
+          Prototyping practical AI tools, automations, and lightweight scripts that turn complex tasks into effortless one-click experiences.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-label">Web &amp; Cloud</div>
+        <h3>Fast, Minimal Sites</h3>
+        <p>
+          Shipping clean web experiences with zero unnecessary dependencies — from GitHub Pages to edge deployments.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-label">Design &amp; Media</div>
+        <h3>Visual Storytelling</h3>
+        <p>
+          Blending sharp UI patterns, motion, and creative tooling to make ideas look as good as they work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" class="section">
+    <div class="section-header">
+      <h2>How I Work.</h2>
+      <p>Three principles behind every project.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Clarity first.</h3>
+        <p>Strip away the noise until only what matters remains.</p>
+      </div>
+      <div class="pillar">
+        <h3>Zero bloat.</h3>
+        <p>Prefer simple, reliable solutions over over-engineered stacks.</p>
+      </div>
+      <div class="pillar">
+        <h3>Always shipping.</h3>
+        <p>Learn by building real things, testing fast, and iterating in public.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let’s build something.</h2>
+    <p>Have an idea, project, or just want to say hello?</p>
+    <a href="mailto:miku.wrk@gmail.com" class="btn btn-primary">Email me</a>
+  </section>
+
+  <footer>
+    &copy; 2026 Victor Micu. All rights reserved.
+  </footer>
+
+</body>
+</html>
